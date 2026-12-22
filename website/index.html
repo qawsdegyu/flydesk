@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyDesk — سكاي ديسك | ادرس بتركيز تام وحلّق حول العالم</title>
+  <meta name="description" content="SkyDesk تطبيق الدراسة والتركيز الأول باللغة العربية: اختر وجهتك على كوكب الأرض، اقفل المشتتات بلمسة، استمتع بأصوات المقصورة الواقعية، واجمع أختام جواز سفرك الرقمي مجاناً." />
+  <meta name="theme-color" content="#0B0D12" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- Google AdSense (استبدل ca-pub-XXXXXXXXXXXXXXXX بمعرف ناشر AdSense الخاص بك بعد التفعيل) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    :root {
+      --bg: #080A0F;
+      --bg-secondary: #0F131C;
+      --surface: #131823;
+      --surface-elevated: #1A2130;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F8FAFC;
+      --text-secondary: #A1ACBE;
+      --text-muted: #6B778C;
+      --cta-bg: #F8FAFC;
+      --cta-text: #080A0F;
+      --blue: #38BDF8;
+      --blue-strong: #0EA5E9;
+      --blue-soft: rgba(56, 189, 248, 0.12);
+      --gold: #FACC15;
+      --gold-soft: rgba(250, 204, 21, 0.12);
+      --emerald: #22C55E;
+      --emerald-soft: rgba(34, 197, 94, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 22% 0%, rgba(56, 189, 248, 0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 8%, rgba(250, 204, 21, 0.05) 0%, transparent 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Sans Arabic', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Sticky Glass Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 10, 15, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      object-fit: cover;
+    }
+
+    .brand-title { font-weight: 800; font-size: 17px; line-height: 1.15; }
+    .brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 2px; font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-solid:hover { opacity: 0.93; transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--surface-elevated);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta-sm { padding: 9px 18px; font-size: 13px; border-radius: 10px; }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-secondary-btn { display: none; }
+    }
+
+    /* Admin Sponsored Ad (live from Supabase) */
+    #supabase-sponsored-ad {
+      display: none;
+      margin: 20px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    #supabase-sponsored-ad:hover { border-color: rgba(250, 204, 21, 0.45); }
+    .sp-ad-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .sp-ad-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .sp-ad-cta {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Deep-Link Boarding Gate (/flight/CODE or ?ref=CODE) */
+    #dynamic-gate {
+      display: none;
+      margin: 24px 0 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), var(--surface));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+    .gate-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .gate-kicker { font-size: 11.5px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    #dynamic-gate h2 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    #dynamic-gate p { color: var(--text-secondary); font-size: 14px; max-width: 560px; }
+    .gate-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      padding: 54px 0 46px;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 34px 0 36px; }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+    .kicker-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--emerald); }
+
+    h1 {
+      font-size: clamp(32px, 4.5vw, 50px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .headline-accent {
+      color: var(--blue);
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 16.5px;
+      line-height: 1.78;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      max-width: 490px;
+    }
+    .metric-val { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .metric-lbl { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Live Interactive NASA Earth Panel */
+    .globe-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .globe-viewport {
+      position: relative;
+      width: 100%;
+      height: 416px;
+      background: radial-gradient(circle at 50% 45%, #131c2f 0%, #080a0f 74%);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .globe-viewport:active { cursor: grabbing; }
+    @media (max-width: 540px) {
+      .globe-viewport { height: 330px; }
+      .cta-row .btn-solid, .cta-row .btn-outline, .gate-actions a { width: 100%; }
+    }
+    #hero-globe-canvas { width: 100%; height: 100%; display: block; }
+
+    .globe-top-bar {
+      position: absolute;
+      top: 14px; right: 14px; left: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .globe-badge {
+      background: rgba(8, 10, 15, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      backdrop-filter: blur(8px);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(8, 10, 15, 0.84);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 3px; gap: 2px;
+      pointer-events: auto;
+    }
+    .mode-switch button {
+      border: 0; background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 4px 11px; border-radius: 99px; cursor: pointer;
+    }
+    .mode-switch button.active { background: var(--cta-bg); color: var(--cta-text); }
+
+    .globe-bottom-strip {
+      padding: 15px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .route-readout-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .route-name { font-size: 14px; font-weight: 800; color: var(--text); }
+    .route-stats { font-size: 12.5px; color: var(--gold); font-weight: 700; }
+    .route-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .route-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .route-chip.active { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+
+    /* Brand Trust Strip */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .trust-label { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .trust-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Sections */
+    .section { padding: 54px 0; border-top: 1px solid var(--border); }
+    .section-head { max-width: 640px; margin-bottom: 30px; }
+    .section-kicker { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    .section-title { font-size: clamp(23px, 3.1vw, 32px); font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    .section-sub { color: var(--text-secondary); font-size: 15px; }
+
+    /* Interactive App Screen Showcase */
+    .showcase-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .showcase-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 15px; border-radius: 11px; cursor: pointer;
+    }
+    .showcase-tab.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+    .showcase-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 30px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+    @media (max-width: 860px) {
+      .showcase-wrap { grid-template-columns: 1fr; padding: 20px; }
+    }
+    .phone-frame {
+      background: #090C11;
+      border: 2px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .phone-notch { width: 88px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.14); margin: 0 auto 2px; }
+    .phone-screen-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--text-secondary); }
+    .phone-pill {
+      padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+      background: var(--blue-soft); color: #93C5FD; border: 1px solid rgba(56,189,248,0.32);
+    }
+    .phone-card { background: #121722; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .phone-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .phone-stat-box { background: #0E121B; border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; }
+    .showcase-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 22px; }
+    .showcase-bullets li { display: flex; align-items: flex-start; gap: 9px; color: var(--text-secondary); font-size: 14.5px; }
+    .bullet-check { color: var(--emerald); font-weight: 800; }
+
+    /* Feature Grid */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; color: var(--blue);
+    }
+    .card h3 { font-size: 16px; font-weight: 800; color: var(--text); }
+    .card p { color: var(--text-secondary); font-size: 13.5px; line-height: 1.72; }
+
+    /* Student Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 860px) { .reviews-grid { grid-template-columns: 1fr; } }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .review-stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+    .review-quote { font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
+    .review-author { font-size: 13px; font-weight: 800; color: var(--text); }
+    .review-role { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Ultra-Simple One-Stop Download Box */
+    .download-hero-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(19, 24, 35, 0.96) 55%);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 26px;
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .download-hero-box { grid-template-columns: 1fr; padding: 28px 20px; }
+    }
+    .store-buttons-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .store-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .store-btn-primary { background: var(--cta-bg); color: var(--cta-text); }
+    .store-btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); }
+    .store-btn-left { display: flex; align-items: center; gap: 12px; }
+    .store-kicker { font-size: 10.5px; opacity: 0.72; display: block; line-height: 1.2; }
+    .store-name { font-size: 16px; font-weight: 800; display: block; line-height: 1.3; }
+    .store-btn-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      white-space: nowrap;
+    }
+    .store-btn-primary .store-btn-badge {
+      background: rgba(8, 10, 15, 0.10);
+      color: #080A0F;
+      border-color: rgba(8, 10, 15, 0.22);
+    }
+    .desktop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0 6px;
+    }
+    .desktop-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .desktop-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .download-sub-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .subtle-link-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .subtle-link-btn:hover { color: var(--text); }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 16px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Optional AdSense Slot */
+    .adsense-slot {
+      display: none;
+      margin: 26px 0 0;
+      min-height: 84px;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* Simple Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 8, 14, 0.82);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-close {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 34px; height: 34px; border-radius: 10px;
+      cursor: pointer; font-size: 15px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 32px;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      color: var(--text-muted); font-size: 13px;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="/">
+          <img src="/logo.png" alt="شعار SkyDesk" />
+          <div>
+            <div class="brand-title">سكاي ديسك</div>
+            <div class="brand-sub mono">SKYDESK</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#showcase">معاينة التطبيق</a>
+          <a href="#features">المميزات</a>
+          <a href="#reviews">آراء الطلاب</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-outline nav-cta-sm nav-secondary-btn js-share-app">
+            <span class="js-share-label">مشاركة</span>
+          </button>
+          <a class="btn-solid nav-cta-sm" href="#download">حمّل مجاناً</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Custom Admin Sponsored Ad pulled live from Supabase (`sponsored_ads`) -->
+    <a id="supabase-sponsored-ad" target="_blank" rel="noopener noreferrer">
+      <div class="sp-ad-row">
+        <div>
+          <span id="sp-ad-badge" class="sp-ad-badge">إعلان ممول</span>
+          <h3 id="sp-ad-title" style="font-size:16px;margin-bottom:2px;"></h3>
+          <p id="sp-ad-sub" style="color:var(--text-secondary);font-size:13px;"></p>
+        </div>
+        <span id="sp-ad-cta" class="sp-ad-cta">تصفح العرض</span>
+      </div>
+    </a>
+
+    <!-- Dynamic Deep-Link Boarding Gate (Auto-activates on /flight/CODE or ?ref=...) -->
+    <section id="dynamic-gate">
+      <div class="gate-inner">
+        <div>
+          <div class="gate-kicker">بوابة الصعود المباشرة · SKYDESK</div>
+          <h2 id="gate-title">تمت دعوتك إلى رحلة دراسية</h2>
+          <p id="gate-desc"></p>
+        </div>
+        <div class="gate-actions">
+          <a id="gate-open-app" class="btn-solid" href="skydesk://">افتح داخل التطبيق</a>
+          <a class="btn-outline" href="#download">حمّل التطبيق الآن</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Captivating Hero + Interactive NASA 3D Earth -->
+    <section class="hero">
+      <div>
+        <div class="kicker">
+          <span class="kicker-dot"></span>
+          <span>مجاني بالكامل للطلاب · بدون اشتراكات</span>
+        </div>
+
+        <h1>ادرس بتركيز تام…<br /><span class="headline-accent">وحلّق حول العالم</span></h1>
+        <p class="lead">
+          حوّل ساعات مذاكرتك إلى رحلات طيران حقيقية عبر كوكب الأرض. اختر أي دولة على الخريطة،
+          اقفل تطبيقات التشتيت بلمسة واحدة، استمع لأجواء مقصورة الطيران الواقعية، واجمع أختام العالم في جواز سفرك الرقمي.
+        </p>
+
+        <div class="cta-row">
+          <a id="hero-smart-download" class="btn-solid" href="#download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>حمّل التطبيق مجاناً</span>
+          </a>
+          <a class="btn-outline" href="#showcase">
+            <span>شاهد تجربة التطبيق</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val mono" dir="ltr" style="display:inline-block;">4.9 ★</div>
+            <div class="metric-lbl">تقييم الطلاب الجامعيين</div>
+          </div>
+          <div>
+            <div class="metric-val mono" dir="ltr" style="display:inline-block;">115+</div>
+            <div class="metric-lbl">دولة ووجهة دولية</div>
+          </div>
+          <div>
+            <div class="metric-val mono" dir="ltr" style="display:inline-block;">100%</div>
+            <div class="metric-lbl">مجاني ويعمل بدون نت</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive NASA Blue & Night Marble 3D Globe -->
+      <div class="globe-panel">
+        <div class="globe-viewport" id="globe-stage">
+          <canvas id="hero-globe-canvas"></canvas>
+          <div class="globe-top-bar">
+            <span class="globe-badge">حرّك الكوكب لاستكشاف المسارات</span>
+            <div class="mode-switch" role="group" aria-label="وضع الإضاءة">
+              <button type="button" id="globe-day-btn" class="active">نهاري</button>
+              <button type="button" id="globe-night-btn">ليلي</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="globe-bottom-strip">
+          <div class="route-readout-row">
+            <span class="route-name" id="hero-route-name">الرياض (RUH) ← طوكيو (HND)</span>
+            <span class="route-stats mono" id="hero-route-stats">8,689 كم · 11 س 12 د دراسة</span>
+          </div>
+          <div class="route-chips" id="hero-route-chips">
+            <button type="button" class="route-chip active" data-route="0">طوكيو</button>
+            <button type="button" class="route-chip" data-route="1">لندن</button>
+            <button type="button" class="route-chip" data-route="2">بيروت</button>
+            <button type="button" class="route-chip" data-route="3">نيويورك</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Trust Bar -->
+    <div class="trust-strip">
+      <span class="trust-label">مصمّم خصيصاً لتجربة دراسة خالية من التشتيت</span>
+      <div class="trust-pills">
+        <span class="trust-pill">تبدأ فوراً بدون تسجيل معقّد</span>
+        <span class="trust-pill">قفل تلقائي لتطبيقات التشتيت</span>
+        <span class="trust-pill">غرف دراسة مشتركة مع أصدقائك</span>
+        <span class="trust-pill">أصوات مقصورة وطبيعة أوفلاين</span>
+      </div>
+    </div>
+
+    <!-- Interactive Product Screen Showcase -->
+    <section id="showcase" class="section">
+      <div class="section-head">
+        <div class="section-kicker">جولة داخل التطبيق</div>
+        <h2 class="section-title">كل ما تحتاجه لتنجز ساعاتك الدراسية بمتعة وتركيز</h2>
+        <p class="section-sub">اضغط على أي تبويب لتشاهد كيف يصنع SkyDesk بيئة دراسة متكاملة من الإقلاع حتى الهبوط.</p>
+      </div>
+
+      <div class="showcase-tabs" role="tablist">
+        <button type="button" class="showcase-tab active" data-screen="globe">1. كوكب الأرض والوجهات</button>
+        <button type="button" class="showcase-tab" data-screen="cabin">2. مقصورة الطيران والصوت</button>
+        <button type="button" class="showcase-tab" data-screen="blocker">3. حظر المشتتات والمواد</button>
+        <button type="button" class="showcase-tab" data-screen="passport">4. جواز السفر والصدارة</button>
+      </div>
+
+      <div class="showcase-wrap">
+        <div class="phone-frame" id="showcase-phone-frame"></div>
+        <div id="showcase-details"></div>
+      </div>
+    </section>
+
+    <!-- Consumer-Focused Benefits Grid -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-kicker">لماذا يختاره الطلاب؟</div>
+        <h2 class="section-title">أدوات ذكية تحوّل التركيز إلى عادة يومية</h2>
+        <p class="section-sub">تجربة متكاملة تجمع بين حظر التطبيقات الصارم والمتعة البصرية لتبقى ملتزماً بأهدافك دون ملل.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <h3>أسماء الدول على كوكب حي</h3>
+          <p>استكشف 115+ دولة بأسمائها العربية على الكوكب، واحسب مدة دراستك تلقائياً حسب المسافة من مدينتك أو اختر الوقت الذي يناسبك.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </div>
+          <h3>غرفة طيران وصوت واقعي</h3>
+          <p>تبدأ رحلتك مع نداء الكابتن وصوت مقصورة الطائرة الواقعي، وتحليق تدريجي للطائرة نحو وجهتك مع مؤقت حي وإشعارات ذكية.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>قفل فوري للتطبيقات المشتتة</h3>
+          <p>يصنف تطبيقات هاتفك (تواصل، ألعاب، فيديو، دراسة) لتقفل كل ما يشتتك بضغطة واحدة، مع إمكانية التعديل المباشر من داخل الطائرة.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>ادرس مع أصدقائك على نفس الرحلة</h3>
+          <p>انضم لغرف دراسة عامة أو افتح طيارتك الخاصة وأرسل رابطها لأصدقائك ليجلسوا بجانبك وتشاهد تقدم كل زميل لحظياً.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <h3>مرونة كاملة في موادك الدراسية</h3>
+          <p>حدد عدد مواد يومك، اختر أكثر من مادة في نفس الرحلة أو أضف موادك المخصصة، وتنقّل بينها بحرية مع احتساب وقت كل مادة.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <h3>جواز سفر رقمي وسباق صدارة يومي</h3>
+          <p>اطبع ختم كل دولة في جوازك الرقمي وجدّده لإصدارات أرقى، ونافس طلاب العالم على شارة «نجم اليوم» كل 24 ساعة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Student Social Proof -->
+    <section id="reviews" class="section">
+      <div class="section-head">
+        <div class="section-kicker">قصص نجاح طلابنا</div>
+        <h2 class="section-title">تجربة يحبها الطلاب في كل تخصص</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">«فكرة قفل التطبيقات أثناء الرحلة وصوت مقصورة الطائرة خلّتني أذاكر 4 ساعات متواصلة للامتحان النهائي بدون ما أفتح إنستغرام ولا مرة.»</p>
+          </div>
+          <div>
+            <div class="review-author">أحمد الشهري</div>
+            <div class="review-role">طالب طب بشري · جمع 19 ختماً</div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">«نفتح غرفة طيران أنا وصديقاتي ونحجز مقاعد جنب بعض، كل واحدة تشوف الثانية تدرس على مادة مختلفة، والتشجيع بيننا صار غير طبيعي.»</p>
+          </div>
+          <div>
+            <div class="review-author">سارة المنصور</div>
+            <div class="review-role">هندسة برمجيات · الجواز الذهبي</div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">«أحلى شيء أني أدخل التطبيق وأقلع فوراً بدون تعقيد تسجيل، وأقدر أبدّل بين الرياضيات والفيزياء داخل الطيارة بكل سلاسة.»</p>
+          </div>
+          <div>
+            <div class="review-author">عمر الدوسري</div>
+            <div class="review-role">ثانوية عامة · متصدر الأسبوع</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ultra-Simple One-Stop Download Box -->
+    <section id="download" class="section">
+      <div class="download-hero-box">
+        <div>
+          <div class="section-kicker">خطوة واحدة فقط للبدء</div>
+          <h2 class="section-title" style="margin-bottom:10px;">حمّل تطبيق SkyDesk مجاناً الآن</h2>
+          <p class="section-sub" style="max-width:480px;">
+            اختر جهازك — هواتف أندرويد، مايكروسوفت ويندوز، أو ماك بوك — وابدأ أول رحلة مذاكرة خلال 10 ثوانٍ بدون أي اشتراكات أو رسوم.
+          </p>
+          <div class="download-sub-links">
+            <button type="button" class="subtle-link-btn js-share-app">
+              <span class="js-share-label">مشاركة رابط التطبيق مع صديق</span>
+            </button>
+            <button type="button" id="open-apk-modal-btn" class="subtle-link-btn">
+              معلومات ملف التحميل المباشر (APK)
+            </button>
+          </div>
+        </div>
+
+        <div id="dynamic-download-buttons" class="store-buttons-stack" aria-live="polite"></div>
+      </div>
+
+      <!-- Optional Google AdSense Display Slot -->
+      <div class="adsense-slot" id="adsense-footer-slot">
+        مساحة إعلانية جاهزة لـ Google AdSense · يتم التفعيل تلقائياً بعد إضافة معرف الناشر في الترويسة
+      </div>
+    </section>
+
+    <!-- Concise FAQ -->
+    <section id="faq" class="section">
+      <div class="section-head">
+        <div class="section-kicker">إجابات سريعة</div>
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>هل التطبيق مجاني بالكامل؟</summary>
+          <div class="faq-answer">نعم، جميع مميزات SkyDesk — الكوكب التفاعلي، قفل التطبيقات المشتتة، غرف الدراسة مع الأصدقاء، والأصوات المحيطية — مجانية 100% لجميع الطلاب بدون أي اشتراكات شهرية.</div>
+        </details>
+        <details class="faq-item">
+          <summary>هل يعمل التطبيق بدون اتصال بالإنترنت؟</summary>
+          <div class="faq-answer">بالتأكيد! يمكنك الإقلاع والدراسة وحظر التطبيقات وتشغيل أصوات المقصورة والطبيعة بالكامل بدون إنترنت، وتُحفظ رحلتك وتُزامَن تلقائياً عند عودة الاتصال.</div>
+        </details>
+        <details class="faq-item">
+          <summary>كيف أدرس مع أصدقائي على نفس الرحلة؟</summary>
+          <div class="faq-answer">عند اختيار وجهتك، يمكنك إنشاء طائرة عامة أو خاصة ومشاركة رابطها بضغطة زر؛ وبمجرد دخول أصدقائك يختارون مقاعدهم بجانبك وتبدأون الرحلة معاً.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Clean APK Info Modal -->
+    <div id="apk-info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h3 id="apk-modal-title" style="font-size:17px;font-weight:800;">النسخة المباشرة للأندرويد (APK)</h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);">الإصدار الرسمي المعتمد لأجهزة أندرويد</p>
+          </div>
+          <button type="button" id="apk-modal-close" class="modal-close" aria-label="إغلاق">✕</button>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.7;">
+          لأعلى أمان وتحديثات تلقائية، ننصح دائماً بالتحميل مباشرة عبر متجر <strong>Google Play</strong>. تتضمن النسخة الرسمية محرك قفل التطبيقات الكامل والأصوات المدمجة مجاناً.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="apk-modal-play-link" class="btn-solid" href="https://play.google.com/store/apps/details?id=com.skydesk.app" style="flex:1;">فتح في Google Play</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop App Install & Launch Modal (Windows & MacBook) -->
+    <div id="desktop-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="desktop-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h3 id="desktop-modal-title" style="font-size:17px;font-weight:800;">تثبيت SkyDesk على الكمبيوتر</h3>
+            <p id="desktop-modal-sub" style="font-size:12.5px;color:var(--text-secondary);">يعمل كتطبيق سطح مكتب مستقل مع حفظ أوفلاين كامل</p>
+          </div>
+          <button type="button" id="desktop-modal-close" class="modal-close" aria-label="إغلاق">✕</button>
+        </div>
+
+        <div id="desktop-modal-steps" class="desktop-steps"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" id="desktop-trigger-install-btn" class="btn-outline" style="display:none;flex:1;">تثبيت كبرنامج سطح مكتب</button>
+          <a id="desktop-launch-app-btn" class="btn-solid" href="/app/" style="flex:1;">تشغيل تطبيق الكمبيوتر الآن</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 SkyDesk — سكاي ديسك · صُنع بشغف لدعم تركيز الطلاب</span>
+        <div class="footer-links">
+          <a href="#showcase">معاينة التطبيق</a>
+          <a href="#download">التحميل</a>
+          <a href="/app-ads.txt">app-ads.txt</a>
+          <a href="mailto:support@skydesk.app">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Showcase + Admin-Managed Platform Downloads + Desktop App Installer + Admin Sponsored Ads -->
+  <script>
+    (function () {
+      var SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+      var SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+      var DOWNLOAD_STORAGE_KEY = 'skydesk.admin.download_links';
+      var DEFAULT_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.skydesk.app';
+
+      // Built-in default platforms: Android + Microsoft Windows + MacBook (iOS/App Store disabled by default; Admin enables it anytime)
+      var DEFAULT_DOWNLOAD_LINKS = [
+        {
+          id: 'default-android',
+          platform_key: 'android',
+          title: 'تنزيل للأندرويد (Google Play)',
+          subtitle: 'الهواتف والأجهزة اللوحية · محرك القفل الكامل',
+          badge_text: 'مجاني',
+          action_type: 'external_url',
+          download_url: DEFAULT_PLAY_URL,
+          is_enabled: true,
+          sort_order: 1
+        },
+        {
+          id: 'default-windows',
+          platform_key: 'windows',
+          title: 'تطبيق الكمبيوتر — Microsoft Windows',
+          subtitle: 'نسخة سطح المكتب واللابتوب · يعمل أوفلاين',
+          badge_text: 'Windows',
+          action_type: 'desktop_app',
+          download_url: '/app/',
+          is_enabled: true,
+          sort_order: 2
+        },
+        {
+          id: 'default-mac',
+          platform_key: 'mac',
+          title: 'تطبيق أجهزة MacBook',
+          subtitle: 'تثبيت فوري في macOS & Dock بدون تعقيد',
+          badge_text: 'macOS',
+          action_type: 'desktop_app',
+          download_url: '/app/',
+          is_enabled: true,
+          sort_order: 3
+        }
+      ];
+
+      // Register Desktop Offline Service Worker when supported
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+
+      // Capture native Chrome/Edge Desktop PWA Install Prompt
+      var deferredDesktopInstall = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredDesktopInstall = e;
+      });
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function safeActionHref(url, fallback) {
+        var raw = String(url || '').trim();
+        if (!raw) return fallback || '#download';
+        if (raw.startsWith('/') || raw.startsWith('#') || /^https?:\/\//i.test(raw)) return raw;
+        return fallback || '#download';
+      }
+
+      function platformIconSvg(key) {
+        switch (key) {
+          case 'android':
+            return '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1-.3zm12.1 12.1-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zm-1.1 1-3.1-3.1-8.5 8.5c.3.3.9.4 1.5.1l10.1-5.5zm0-6.8-10.1-5.5c-.6-.3-1.2-.2-1.5.1l8.5 8.5 3.1-3.1z"/></svg>';
+          case 'windows':
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4.5 11.2 3.3v8H3V4.5zm9.3-1.4L21 1.8v9.5h-8.7V3.1zM3 12.6h8.2v8.1L3 19.5v-6.9zm9.3 0H21v9.6l-8.7-1.3v-8.3z"/></svg>';
+          case 'mac':
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>';
+          case 'ios':
+            return '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.3-1.3-3.1-2.5-1.7-2.4-3-6.8-1.2-9.8.9-1.5 2.4-2.5 4.1-2.5 1.3 0 2.5.9 3.2.9.8 0 2.2-1.1 3.7-.9.6 0 2.4.3 3.6 2-.1.1-2.1 1.2-2.1 3.7 0 2.9 2.5 3.9 2.6 3.9-.1.1-.4 1.4-1.4 3zM15.4 5.9c.7-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>';
+          case 'tablet':
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
+          default:
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+        }
+      }
+
+      // Desktop Install Modal
+      var desktopModal = document.getElementById('desktop-install-modal');
+      var desktopModalClose = document.getElementById('desktop-modal-close');
+      var desktopModalTitle = document.getElementById('desktop-modal-title');
+      var desktopModalSub = document.getElementById('desktop-modal-sub');
+      var desktopModalSteps = document.getElementById('desktop-modal-steps');
+      var desktopTriggerInstallBtn = document.getElementById('desktop-trigger-install-btn');
+      var desktopLaunchAppBtn = document.getElementById('desktop-launch-app-btn');
+
+      if (desktopModalClose && desktopModal) desktopModalClose.addEventListener('click', function () { desktopModal.classList.remove('open'); });
+      if (desktopModal) desktopModal.addEventListener('click', function (e) { if (e.target === desktopModal) desktopModal.classList.remove('open'); });
+      if (desktopTriggerInstallBtn) {
+        desktopTriggerInstallBtn.addEventListener('click', function () {
+          if (!deferredDesktopInstall) return;
+          deferredDesktopInstall.prompt();
+          deferredDesktopInstall.userChoice.catch(function () {}).finally(function () {
+            deferredDesktopInstall = null;
+            desktopTriggerInstallBtn.style.display = 'none';
+          });
+        });
+      }
+
+      function openDesktopModal(slot) {
+        if (!desktopModal) return;
+        var isMac = slot.platform_key === 'mac' || /Mac/i.test(navigator.userAgent || '');
+        var targetUrl = safeActionHref(slot.download_url, '/app/');
+        if (desktopLaunchAppBtn) desktopLaunchAppBtn.href = targetUrl;
+
+        if (isMac && slot.platform_key === 'mac') {
+          desktopModalTitle.textContent = 'تشغيل وتثبيت SkyDesk على MacBook';
+          desktopModalSub.textContent = 'يعمل بنافذة مستقلة في macOS Dock مع دعم العمل أوفلاين';
+          desktopModalSteps.innerHTML =
+            '<div class="desktop-step"><span class="desktop-step-num">1</span><span>اضغط <strong>تشغيل تطبيق الكمبيوتر الآن</strong> لفتح SkyDesk مباشرة في نافذة التطبيق على جهازك.</span></div>' +
+            '<div class="desktop-step"><span class="desktop-step-num">2</span><span>في Safari اختر <strong>File ← Add to Dock</strong> أو في Chrome اضغط أيقونة التثبيت في شريط العنوان لإضافته كبرنامج مستقل.</span></div>';
+        } else {
+          desktopModalTitle.textContent = 'تشغيل وتثبيت SkyDesk على Windows';
+          desktopModalSub.textContent = 'تطبيق كمبيوتر متكامل لنظام Windows 10/11 ويعمل بدون إنترنت';
+          desktopModalSteps.innerHTML =
+            '<div class="desktop-step"><span class="desktop-step-num">1</span><span>يمكنك فتح التطبيق الآن عبر الزر بالأسفل، أو تثبيته فوراً ليظهر كأيقونة مستقلة على سطح المكتب وقائمة Start.</span></div>' +
+            '<div class="desktop-step"><span class="desktop-step-num">2</span><span>في متصفح Chrome أو Edge اضغط على أيقونة التثبيت (⊕) بجانب رابط الموقع، أو من القائمة اختر <strong>تثبيت SkyDesk</strong>.</span></div>';
+        }
+
+        if (desktopTriggerInstallBtn) {
+          desktopTriggerInstallBtn.style.display = deferredDesktopInstall ? 'inline-flex' : 'none';
+        }
+        desktopModal.classList.add('open');
+      }
+
+      function renderDownloadButtons(slots) {
+        var container = document.getElementById('dynamic-download-buttons');
+        if (!container) return;
+
+        var active = (slots || []).filter(function (s) { return s && s.is_enabled !== false; });
+        active.sort(function (a, b) { return (Number(a.sort_order) || 99) - (Number(b.sort_order) || 99); });
+
+        if (!active.length) {
+          container.innerHTML = '<div style="padding:14px;border-radius:12px;border:1px dashed var(--border-strong);font-size:13px;color:var(--text-secondary);text-align:center;">لا توجد روابط تنزيل مفعّلة حالياً من لوحة الإدارة.</div>';
+          return;
+        }
+
+        container.innerHTML = active.map(function (slot, idx) {
+          var isPrimary = idx === 0;
+          var cls = 'store-btn ' + (isPrimary ? 'store-btn-primary' : 'store-btn-secondary');
+          var badgeHtml = slot.badge_text ? '<span class="store-btn-badge">' + escapeHtml(slot.badge_text) + '</span>' : '';
+          var href = slot.action_type === 'desktop_app'
+            ? safeActionHref(slot.download_url, '/app/')
+            : safeActionHref(slot.download_url, '#download');
+
+          return (
+            '<a class="' + cls + '" href="' + escapeHtml(href) + '" data-slot-id="' + escapeHtml(slot.id) + '" data-action-type="' + escapeHtml(slot.action_type || 'external_url') + '">' +
+              '<div class="store-btn-left">' +
+                platformIconSvg(slot.platform_key) +
+                '<div>' +
+                  '<span class="store-kicker">' + escapeHtml(slot.subtitle || '') + '</span>' +
+                  '<span class="store-name">' + escapeHtml(slot.title || '') + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                badgeHtml +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+
+        // Wire desktop_app clicks to PWA install / Desktop Modal
+        container.querySelectorAll('a[data-action-type="desktop_app"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            var sid = anchor.getAttribute('data-slot-id');
+            var matched = active.find(function (item) { return String(item.id) === String(sid); }) || active[0];
+            if (deferredDesktopInstall) {
+              deferredDesktopInstall.prompt();
+              deferredDesktopInstall.userChoice.then(function (choice) {
+                deferredDesktopInstall = null;
+                if (!choice || choice.outcome !== 'accepted') {
+                  openDesktopModal(matched);
+                }
+              }).catch(function () {
+                openDesktopModal(matched);
+              });
+            } else {
+              openDesktopModal(matched);
+            }
+          });
+        });
+
+        // Update APK modal & Smart Hero CTA based strictly on active admin slots (never hardcode App Store!)
+        var androidSlot = active.find(function (s) { return s.platform_key === 'android'; });
+        var iosSlot = active.find(function (s) { return s.platform_key === 'ios'; });
+        var apkPlayLink = document.getElementById('apk-modal-play-link');
+        if (apkPlayLink && androidSlot && androidSlot.download_url) {
+          apkPlayLink.href = safeActionHref(androidSlot.download_url, DEFAULT_PLAY_URL);
+        }
+
+        var heroSmartBtn = document.getElementById('hero-smart-download');
+        if (heroSmartBtn) {
+          var ua = navigator.userAgent || '';
+          if (/Android/i.test(ua) && androidSlot && androidSlot.download_url) {
+            heroSmartBtn.href = safeActionHref(androidSlot.download_url, '#download');
+          } else if (/iPhone|iPad|iPod/i.test(ua) && iosSlot && iosSlot.download_url) {
+            heroSmartBtn.href = safeActionHref(iosSlot.download_url, '#download');
+          } else {
+            heroSmartBtn.href = '#download';
+          }
+        }
+      }
+
+      function loadLocalAdminDownloadLinks() {
+        try {
+          var raw = window.localStorage.getItem(DOWNLOAD_STORAGE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : null;
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      // Render immediately from local Admin override or clean default (Android + Windows + MacBook, NO iOS)
+      renderDownloadButtons(loadLocalAdminDownloadLinks() || DEFAULT_DOWNLOAD_LINKS);
+
+      // Sync live from Supabase app_download_links if configured
+      if (!SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+        fetch(
+          SUPABASE_URL + '/rest/v1/app_download_links?is_enabled=eq.true&order=sort_order.asc',
+          { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } }
+        )
+          .then(function (r) { return r.json(); })
+          .then(function (rows) {
+            if (Array.isArray(rows) && rows.length > 0) {
+              renderDownloadButtons(rows);
+            }
+          })
+          .catch(function () {});
+      }
+
+      // Interactive Showcase Tabs
+      var SHOWCASE_SCREENS = {
+        globe: {
+          title: 'تصفح الكوكب واختر أي وجهة حول العالم',
+          desc: 'أدر كوكب الأرض بإصبعك لتشاهد أسماء الدول بوضوح، وبمجرد لمس وجهتك يحسب SkyDesk المسافة من مدينتك ويجهّز لك تذكرة رحلتك الدراسية.',
+          bullets: [
+            'أكثر من 115 دولة ووجهة دولية بأسمائها العربية ورموز مطاراتها.',
+            'طائرة مجسّمة تحلّق تدريجياً على المسار حسب الوقت المنقضي من جلستك.',
+            'مرونة اختيار رحلة مباشرة أو تقسيم الرحلات الطويلة إلى محطات.'
+          ],
+          phoneHtml:
+            '<div class="phone-notch"></div>' +
+            '<div class="phone-screen-head"><span>الرياض • موقعك الحالي</span><span class="phone-pill">115+ وجهة</span></div>' +
+            '<div class="phone-card" style="text-align:center;">' +
+              '<div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">مسار الرحلة المختار</div>' +
+              '<div style="font-size:20px;font-weight:800;margin-bottom:4px;">الرياض ← اليابان (HND)</div>' +
+              '<div style="font-size:12px;color:#38BDF8;">8,689 كم · 11 س 12 د تركيز</div>' +
+            '</div>' +
+            '<div class="phone-stat-grid">' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">المقعد المحجوز</div><div style="font-size:12.5px;font-weight:800;">1A • نافذة</div></div>' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">الغرفة</div><div style="font-size:12.5px;font-weight:800;">عامة / خاصة</div></div>' +
+            '</div>' +
+            '<div class="btn-solid" style="width:100%;font-size:13px;padding:10px;">ابدأ الرحلة إلى اليابان</div>'
+        },
+        cabin: {
+          title: 'أجواء مقصورة الطائرة الحية وصوت الهدوء',
+          desc: 'بمجرد الإقلاع تبدأ غرفة الطيران مع نداء الكابتن وصوت المقصورة الهادئ، مع إمكانية متابعة أصدقائك وهم يدرسون بجانبك.',
+          bullets: [
+            '5 أصوات عالية النقاء تعمل بدون نت: مقصورة الطائرة، المطر، المقهى، المكتبة، والضوضاء الناعمة.',
+            'متابعة الارتفاع والسرعة وخط السير بين ساعة الإقلاع وساعة الهبوط.',
+            'رؤية حالة كل زميل في الطيارة لحظياً (يدرس الآن / استراحة / أنهى).'
+          ],
+          phoneHtml:
+            '<div class="phone-notch"></div>' +
+            '<div class="phone-screen-head"><span>الرحلة SD-SKY777</span><span class="phone-pill" style="color:#FACC15;border-color:rgba(250,204,21,0.35);background:rgba(250,204,21,0.12);">حزام التركيز مُضاء</span></div>' +
+            '<div class="phone-card">' +
+              '<div style="font-size:11px;color:#FACC15;font-weight:700;margin-bottom:3px;">نداء الكابتن · تحليق مستقر</div>' +
+              '<div style="font-size:12px;color:var(--text-secondary);">الارتفاع 38,000 قدم · صوت المقصورة نشط الآن</div>' +
+            '</div>' +
+            '<div class="phone-card" style="text-align:center;">' +
+              '<div class="mono" style="font-size:28px;font-weight:800;letter-spacing:1px;">42:18</div>' +
+              '<div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.1);margin-top:8px;overflow:hidden;"><div style="width:52%;height:100%;background:#FACC15;"></div></div>' +
+            '</div>'
+        },
+        blocker: {
+          title: 'حظر ذكي للتطبيقات ومرونة كاملة للمواد',
+          desc: 'رتّب يومك الدراسي بعدة مواد وتنقّل بينها داخل الطائرة بسلاسة، بينما يتكفل الحظر التلقائي بمنع تطبيقات التشتيت.',
+          bullets: [
+            'تصنيف تلقائي للتطبيقات (تواصل اجتماعي، ألعاب، فيديو، دراسة) مع خيار قفل الكل.',
+            'زر + سريع داخل الطائرة للسماح بتطبيق دراسي تحتاجه دون إنهاء الجلسة.',
+            'اختيار عدد مواد اليوم وإضافة موادك الخاصة وتسجيل دقائق كل مادة.'
+          ],
+          phoneHtml:
+            '<div class="phone-notch"></div>' +
+            '<div class="phone-screen-head"><span>مواد اليوم (3/3)</span><span class="phone-pill">الحظر نشط</span></div>' +
+            '<div class="phone-card">' +
+              '<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">تدرس الآن</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="phone-pill">برمجة 25 د</span><span class="phone-pill">رياضيات 30 د</span><span class="phone-pill">تشريح 20 د</span></div>' +
+            '</div>' +
+            '<div class="phone-stat-grid">' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">المشتتات والألعاب</div><div style="font-size:12.5px;font-weight:800;color:#FCA5A5;">مقفولة بالكامل</div></div>' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">تعديل سريع</div><div style="font-size:12.5px;font-weight:800;color:#38BDF8;">زر + المباشر</div></div>' +
+            '</div>'
+        },
+        passport: {
+          title: 'جواز سفر رقمي متجدد وسباق يومي',
+          desc: 'عند الهبوط تحصل على ختم الدولة وتذكرة صعود أنيقة لمشاركتها، مع لوحة متصدرين يومية تحفزك على الاستمرار.',
+          bullets: [
+            'جواز سفر من 24 خانة مع أربعة إصدارات فاخرة قابلة للترقية.',
+            'مشاركة بطاقة الهبوط والإنجاز بضغطة زر على واتساب وإنستغرام.',
+            'رسوم بيانية واضحة لساعات الدراسة الأسبوعية ولكل مادة.'
+          ],
+          phoneHtml:
+            '<div class="phone-notch"></div>' +
+            '<div class="phone-screen-head"><span>جواز SD-2026-8410</span><span class="phone-pill">الإصدار الذهبي</span></div>' +
+            '<div class="phone-card">' +
+              '<div style="font-size:11.5px;color:var(--text-muted);">تم الهبوط بنجاح</div>' +
+              '<div style="font-size:17px;font-weight:800;margin-top:2px;">ختم اليابان · HND 🇯🇵</div>' +
+              '<div style="font-size:11.5px;color:var(--emerald);margin-top:3px;">18 / 24 ختماً في جوازك</div>' +
+            '</div>' +
+            '<div class="phone-stat-grid">' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">صدارة اليوم</div><div style="font-size:12.5px;font-weight:800;color:#FACC15;">المركز #2</div></div>' +
+              '<div class="phone-stat-box"><div style="font-size:10.5px;color:var(--text-muted);">الاستمرارية</div><div style="font-size:12.5px;font-weight:800;">12 يوماً</div></div>' +
+            '</div>'
+        }
+      };
+
+      var phoneFrame = document.getElementById('showcase-phone-frame');
+      var detailsBox = document.getElementById('showcase-details');
+      var showcaseTabs = document.querySelectorAll('.showcase-tab');
+
+      function renderShowcaseScreen(key) {
+        var data = SHOWCASE_SCREENS[key] || SHOWCASE_SCREENS.globe;
+        showcaseTabs.forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-screen') === key);
+        });
+        if (phoneFrame) phoneFrame.innerHTML = data.phoneHtml;
+        if (detailsBox) {
+          detailsBox.innerHTML =
+            '<h3 style="font-size:22px;font-weight:800;margin-bottom:8px;">' + data.title + '</h3>' +
+            '<p style="color:var(--text-secondary);font-size:15px;">' + data.desc + '</p>' +
+            '<ul class="showcase-bullets">' +
+            data.bullets.map(function (b) {
+              return '<li><span class="bullet-check">✓</span><span>' + b + '</span></li>';
+            }).join('') +
+            '</ul>' +
+            '<a class="btn-solid" href="#download">حمّل التطبيق مجاناً</a>';
+        }
+      }
+      showcaseTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderShowcaseScreen(tab.getAttribute('data-screen'));
+        });
+      });
+      renderShowcaseScreen('globe');
+
+      // Share App Link Helper
+      document.querySelectorAll('.js-share-app').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var shareUrl = window.location.origin + '/';
+          var shareText = 'جرّب تطبيق SkyDesk — حوّل ساعات دراستك إلى رحلات طيران حول العالم بدون مشتتات: ' + shareUrl;
+          if (navigator.share) {
+            navigator.share({ title: 'SkyDesk — سكاي ديسك', text: shareText, url: shareUrl }).catch(function () {});
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              document.querySelectorAll('.js-share-label').forEach(function (lbl) {
+                var prev = lbl.textContent;
+                lbl.textContent = 'تم نسخ الرابط ✓';
+                setTimeout(function () { lbl.textContent = prev; }, 2200);
+              });
+            }).catch(function () {});
+          }
+        });
+      });
+
+      // APK Info Modal
+      var apkBtn = document.getElementById('open-apk-modal-btn');
+      var apkModal = document.getElementById('apk-info-modal');
+      var apkClose = document.getElementById('apk-modal-close');
+      if (apkBtn && apkModal) apkBtn.addEventListener('click', function () { apkModal.classList.add('open'); });
+      if (apkClose && apkModal) apkClose.addEventListener('click', function () { apkModal.classList.remove('open'); });
+      if (apkModal) apkModal.addEventListener('click', function (e) { if (e.target === apkModal) apkModal.classList.remove('open'); });
+
+      // Deep-Link Boarding Gate
+      var params = new URLSearchParams(window.location.search);
+      var pathMatch = window.location.pathname.match(/\/(?:flight|room)\/([A-Za-z0-9]+)/i);
+      var roomCode = (pathMatch && pathMatch[1]) || params.get('room') || params.get('code');
+      var refCode = params.get('ref');
+      var gate = document.getElementById('dynamic-gate');
+      var gateTitle = document.getElementById('gate-title');
+      var gateDesc = document.getElementById('gate-desc');
+      var gateOpenBtn = document.getElementById('gate-open-app');
+
+      if (roomCode) {
+        var clean = roomCode.toUpperCase();
+        gate.style.display = 'block';
+        gateTitle.textContent = 'تمت دعوتك لركوب الطيارة ' + clean;
+        gateDesc.textContent = 'افتح تطبيق SkyDesk على هاتفك للانضمام فوراً إلى غرفة الطيران وحجز مقعدك بجانب أصدقائك.';
+        gateOpenBtn.href = 'skydesk://flight/' + encodeURIComponent(clean);
+      } else if (refCode) {
+        var cleanRef = refCode.toUpperCase();
+        gate.style.display = 'block';
+        gateTitle.textContent = 'دعوة انضمام من الجواز ' + cleanRef;
+        gateDesc.textContent = 'حمّل تطبيق SkyDesk الآن وابدأ أول رحلة لتحصل على +500 XP إضافية لك ولصديقك.';
+        gateOpenBtn.href = 'skydesk://invite?ref=' + encodeURIComponent(cleanRef);
+      }
+
+      // Live Supabase Sponsored Ads Script (pulls your Admin Panel ads automatically)
+      if (!SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+        fetch(
+          SUPABASE_URL + '/rest/v1/sponsored_ads?is_active=eq.true&placement=in.(website_hero,home_banner,all)&order=priority.desc&limit=1',
+          { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } }
+        )
+          .then(function (r) { return r.json(); })
+          .then(function (rows) {
+            var ad = Array.isArray(rows) ? rows[0] : null;
+            if (!ad) return;
+            var el = document.getElementById('supabase-sponsored-ad');
+            el.href = ad.target_url;
+            document.getElementById('sp-ad-badge').textContent = ad.badge_label || 'إعلان ممول';
+            document.getElementById('sp-ad-title').textContent = ad.title;
+            document.getElementById('sp-ad-sub').textContent = ad.subtitle || '';
+            document.getElementById('sp-ad-cta').textContent = ad.cta_text || 'تصفح العرض';
+            el.style.display = 'block';
+
+            fetch(SUPABASE_URL + '/rest/v1/rpc/record_sponsored_ad_impression', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+              body: JSON.stringify({ p_ad_id: ad.id }),
+            }).catch(function () {});
+
+            el.addEventListener('click', function () {
+              fetch(SUPABASE_URL + '/rest/v1/rpc/record_sponsored_ad_click', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+                body: JSON.stringify({ p_ad_id: ad.id }),
+              }).catch(function () {});
+            });
+          })
+          .catch(function () {});
+      }
+    })();
+  </script>
+
+  <!-- Live Interactive Photorealistic NASA 3D Earth with Sculpted Airliner -->
+  <script type="module">
+    import * as THREE from '/vendor/three.module.js';
+
+    const stage = document.getElementById('globe-stage');
+    const canvas = document.getElementById('hero-globe-canvas');
+    if (stage && canvas) {
+      const ROUTES = [
+        { name: 'الرياض (RUH) ← طوكيو (HND)', stats: '8,689 كم · 11 س 12 د دراسة', destLat: 35.6762, destLng: 139.6503 },
+        { name: 'الرياض (RUH) ← لندن (LHR)', stats: '4,945 كم · 6 س 31 د دراسة', destLat: 51.5074, destLng: -0.1278 },
+        { name: 'الرياض (RUH) ← بيروت (BEY)', stats: '1,488 كم · 2 س 12 د دراسة', destLat: 33.8938, destLng: 35.5018 },
+        { name: 'الرياض (RUH) ← نيويورك (JFK)', stats: '10,490 كم · 13 س 27 د دراسة', destLat: 40.7128, destLng: -74.006 },
+      ];
+      const ORIGIN = { lat: 24.7136, lng: 46.6753 };
+      const R = 1.0;
+
+      function latLngToVec3(lat, lng, radius = R) {
+        const phi = (90 - lat) * (Math.PI / 180);
+        const theta = (lng + 180) * (Math.PI / 180);
+        return new THREE.Vector3(
+          -radius * Math.sin(phi) * Math.cos(theta),
+          radius * Math.cos(phi),
+          radius * Math.sin(phi) * Math.sin(theta)
+        );
+      }
+
+      function latLngToTargetRot(lat, lng) {
+        return {
+          x: Math.max(-1.25, Math.min(1.25, (lat * Math.PI) / 180)),
+          y: -((lng * Math.PI) / 180) - Math.PI / 2,
+        };
+      }
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      camera.position.z = 3.08;
+
+      const ambient = new THREE.AmbientLight(0xffffff, 1.25);
+      const sun = new THREE.DirectionalLight(0xfffcf5, 1.5);
+      sun.position.set(4.5, 2.6, 5.2);
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+      rimLight.position.set(-4.5, -1.8, -3.5);
+      scene.add(ambient, sun, rimLight);
+
+      const globeGroup = new THREE.Group();
+      globeGroup.rotation.order = 'XYZ';
+      scene.add(globeGroup);
+
+      const earthMat = new THREE.MeshPhongMaterial({
+        color: 0x162b4d,
+        emissive: 0x071122,
+        specular: 0x2d5a8a,
+        shininess: 18,
+      });
+      globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), earthMat));
+
+      const atmoMat = new THREE.ShaderMaterial({
+        uniforms: { uGlowColor: { value: new THREE.Color(0x60a5fa) }, uIntensity: { value: 0.72 } },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vViewPosition = -mv.xyz;
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uGlowColor;
+          uniform float uIntensity;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            float rim = 1.0 - max(0.0, dot(normalize(vViewPosition), -vNormal));
+            gl_FragColor = vec4(uGlowColor, pow(rim, 3.6) * uIntensity);
+          }
+        `,
+        side: THREE.BackSide,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        depthWrite: false,
+      });
+      globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.055, 48, 48), atmoMat));
+
+      const originVec = latLngToVec3(ORIGIN.lat, ORIGIN.lng, R + 0.018);
+      const originPin = new THREE.Mesh(
+        new THREE.SphereGeometry(0.022, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+      );
+      originPin.position.copy(originVec);
+      globeGroup.add(originPin);
+
+      const destPin = new THREE.Mesh(
+        new THREE.SphereGeometry(0.024, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      );
+      globeGroup.add(destPin);
+
+      // Sculpted 3D Commercial Airliner
+      const planeGroup = new THREE.Group();
+      const pBodyMat = new THREE.MeshPhongMaterial({ color: 0xf8fafc, emissive: 0x1e293b, shininess: 40 });
+      const pTailMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const fGeo = new THREE.CylinderGeometry(0.0075, 0.006, 0.052, 10);
+      fGeo.rotateX(Math.PI / 2);
+      planeGroup.add(new THREE.Mesh(fGeo, pBodyMat));
+      const nGeo = new THREE.ConeGeometry(0.0075, 0.018, 10);
+      nGeo.rotateX(Math.PI / 2);
+      const nose = new THREE.Mesh(nGeo, pBodyMat);
+      nose.position.set(0, 0, 0.034);
+      planeGroup.add(nose);
+      const wGeo = new THREE.BoxGeometry(0.038, 0.0022, 0.014);
+      const lw = new THREE.Mesh(wGeo, pBodyMat); lw.position.set(-0.021, 0, -0.002); lw.rotation.y = 0.28; planeGroup.add(lw);
+      const rw = new THREE.Mesh(wGeo, pBodyMat); rw.position.set(0.021, 0, -0.002); rw.rotation.y = -0.28; planeGroup.add(rw);
+      const vt = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.017, 0.013), pTailMat);
+      vt.position.set(0, 0.01, -0.022); vt.rotation.x = -0.26; planeGroup.add(vt);
+      globeGroup.add(planeGroup);
+
+      let arcMesh = null;
+      let activeCurve = null;
+      let targetRot = null;
+      const rot = latLngToTargetRot(28, 70);
+
+      function selectRoute(idx) {
+        const r = ROUTES[idx] || ROUTES[0];
+        const destVec = latLngToVec3(r.destLat, r.destLng, R + 0.019);
+        destPin.position.copy(destVec);
+
+        if (arcMesh) {
+          globeGroup.remove(arcMesh);
+          arcMesh.geometry.dispose();
+          arcMesh.material.dispose();
+        }
+
+        const chord = originVec.distanceTo(destVec);
+        const alt = Math.min(0.56, Math.max(0.08, chord * 0.3));
+        const mid = originVec.clone().add(destVec).multiplyScalar(0.5).normalize().multiplyScalar(R + alt);
+        activeCurve = new THREE.QuadraticBezierCurve3(originVec, mid, destVec);
+
+        arcMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(activeCurve, 72, 0.0062, 8, false),
+          new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.95 })
+        );
+        globeGroup.add(arcMesh);
+
+        const midLat = 90 - (Math.acos(Math.max(-1, Math.min(1, mid.y / mid.length()))) * 180) / Math.PI;
+        let midLng = (Math.atan2(mid.z, -mid.x) * 180) / Math.PI - 180;
+        if (midLng < -180) midLng += 360;
+        if (midLng > 180) midLng -= 360;
+        targetRot = latLngToTargetRot(midLat, midLng);
+
+        document.getElementById('hero-route-name').textContent = r.name;
+        document.getElementById('hero-route-stats').textContent = r.stats;
+        document.querySelectorAll('#hero-route-chips .route-chip').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.route) === idx);
+        });
+      }
+
+      document.querySelectorAll('#hero-route-chips .route-chip').forEach((btn) => {
+        btn.addEventListener('click', () => selectRoute(Number(btn.dataset.route)));
+      });
+
+      const loader = new THREE.TextureLoader();
+      const loaded = { day: null, night: null, bump: null, spec: null };
+
+      function applyMode(mode) {
+        if (mode === 'night' && loaded.night) {
+          earthMat.map = loaded.night;
+          earthMat.emissiveMap = loaded.night;
+          earthMat.emissive.set(0xffe4b0);
+          earthMat.emissiveIntensity = 0.65;
+          earthMat.color.set(0xdbeafe);
+          ambient.intensity = 1.65;
+          sun.intensity = 0.85;
+          atmoMat.uniforms.uIntensity.value = 0.52;
+        } else if (loaded.day) {
+          earthMat.map = loaded.day;
+          earthMat.emissiveMap = null;
+          earthMat.emissive.set(0x06101f);
+          earthMat.emissiveIntensity = 0.22;
+          earthMat.color.set(0xffffff);
+          ambient.intensity = 1.25;
+          sun.intensity = 1.5;
+          atmoMat.uniforms.uIntensity.value = 0.72;
+        }
+        earthMat.bumpMap = loaded.bump;
+        earthMat.bumpScale = mode === 'night' ? 0.014 : 0.025;
+        earthMat.specularMap = loaded.spec;
+        earthMat.needsUpdate = true;
+
+        document.getElementById('globe-day-btn').classList.toggle('active', mode === 'day');
+        document.getElementById('globe-night-btn').classList.toggle('active', mode === 'night');
+      }
+
+      document.getElementById('globe-day-btn').addEventListener('click', () => applyMode('day'));
+      document.getElementById('globe-night-btn').addEventListener('click', () => applyMode('night'));
+
+      Promise.all([
+        loader.loadAsync('/textures/earth-blue-marble.jpg').catch(() => null),
+        loader.loadAsync('/textures/earth-night.jpg').catch(() => null),
+        loader.loadAsync('/textures/earth-topology.png').catch(() => null),
+        loader.loadAsync('/textures/earth-water.png').catch(() => null),
+      ]).then(([day, night, bump, spec]) => {
+        if (day) day.colorSpace = THREE.SRGBColorSpace;
+        if (night) night.colorSpace = THREE.SRGBColorSpace;
+        loaded.day = day; loaded.night = night; loaded.bump = bump; loaded.spec = spec;
+        applyMode('day');
+      });
+
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true; targetRot = null; lastX = e.clientX; lastY = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        rot.y += (e.clientX - lastX) * 0.0065;
+        rot.x = Math.max(-1.2, Math.min(1.2, rot.x + (e.clientY - lastY) * 0.0065));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+
+      function resize() {
+        const w = stage.clientWidth || 400;
+        const h = stage.clientHeight || 416;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      selectRoute(0);
+
+      const surfNormal = new THREE.Vector3();
+      const rightAxis = new THREE.Vector3();
+      const orthoUp = new THREE.Vector3();
+      const rotMat = new THREE.Matrix4();
+      let animT = 0;
+
+      function tick() {
+        requestAnimationFrame(tick);
+        animT += 0.014;
+        if (!dragging) {
+          if (targetRot) {
+            rot.x += (targetRot.x - rot.x) * 0.07;
+            rot.y += (targetRot.y - rot.y) * 0.07;
+            if (Math.abs(targetRot.x - rot.x) < 0.003 && Math.abs(targetRot.y - rot.y) < 0.003) targetRot = null;
+          } else {
+            rot.y += 0.0012;
+          }
+        }
+        globeGroup.rotation.x = rot.x;
+        globeGroup.rotation.y = rot.y;
+
+        if (activeCurve) {
+          const t = (animT * 0.22) % 1;
+          const pos = activeCurve.getPoint(t);
+          const forward = activeCurve.getTangent(t).normalize();
+          surfNormal.copy(pos).normalize();
+          rightAxis.crossVectors(surfNormal, forward);
+          if (rightAxis.lengthSq() < 0.0001) rightAxis.set(1, 0, 0);
+          else rightAxis.normalize();
+          orthoUp.crossVectors(forward, rightAxis).normalize();
+          rotMat.makeBasis(rightAxis, orthoUp, forward);
+          planeGroup.position.copy(pos);
+          planeGroup.quaternion.setFromRotationMatrix(rotMat);
+        }
+        renderer.render(scene, camera);
+      }
+      tick();
+    }
+  </script>
+</body>
+</html>

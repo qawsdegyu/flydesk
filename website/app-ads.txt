@@ -1,0 +1,3 @@
+# ضع هذا الملف على جذر موقعك (https://skydesk.app/app-ads.txt)
+# واستبدل pub-0000000000000000 بمعرف الناشر الخاص بك من لوحة Google AdMob
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

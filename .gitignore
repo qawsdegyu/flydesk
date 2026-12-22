@@ -6,8 +6,12 @@ node_modules/
 # Expo
 .expo/
 dist/
+web-dist/
 web-build/
 expo-env.d.ts
+
+# Local tooling worktrees
+.claude/
 
 # Native
 .kotlin/
@@ -31,6 +35,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
