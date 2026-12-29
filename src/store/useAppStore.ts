@@ -680,15 +680,52 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   hydrateUserData: async (userId) => {
     try {
-      const [profile, stamps, history] = await Promise.all([
+      let [profile, stamps, history] = await Promise.all([
         fetchMyProfile(userId),
         fetchMyStamps(userId),
         fetchMyFlightHistory(userId),
       ]);
+
+      // On Web OAuth redirects (e.g. /admin or /app/), first-time Google logins
+      // arrive directly with a valid session before a cloud profile row exists.
+      if (!profile) {
+        const currentSession = get().session;
+        const guestProfile = get().profile;
+        const guestHome = get().homeLocation ?? {
+          lat: guestProfile?.home_lat ?? 24.7136,
+          lng: guestProfile?.home_lng ?? 46.6753,
+          city: guestProfile?.home_city ?? 'الرياض',
+          updatedAt: Date.now(),
+        };
+        const meta = currentSession?.user.user_metadata as
+          | { full_name?: string; name?: string }
+          | undefined;
+        const displayName =
+          meta?.full_name?.trim() ||
+          meta?.name?.trim() ||
+          (guestProfile?.full_name && guestProfile.full_name !== 'طيار ضيف'
+            ? guestProfile.full_name
+            : guestProfile?.username || 'طيار SkyDesk');
+
+        try {
+          profile = await createPassportProfile({
+            userId,
+            username: guestProfile?.username,
+            fullName: displayName,
+            avatarId: guestProfile?.avatar_id ?? 'pilot_01',
+            location: guestHome,
+            referredByPassport: get().pendingReferralPassport,
+          });
+        } catch {
+          profile = await fetchMyProfile(userId);
+        }
+      }
+
       if (profile) {
         get().setProfile(profile);
       }
       set({
+        isGuest: !profile,
         stamps,
         flightHistory: history,
         pendingSyncCount: LocalStorage.getPendingFlightSyncs().length,
