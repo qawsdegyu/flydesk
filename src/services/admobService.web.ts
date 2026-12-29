@@ -1,3 +1,4 @@
+export const CLEAN_AD_REQUEST_OPTIONS = {};
 export const ADMOB_BANNER_UNIT_ID = 'web-banner-disabled';
 export const ADMOB_NATIVE_UNIT_ID = 'web-native-disabled';
 export const ADMOB_REWARDED_UNIT_ID = 'web-rewarded-disabled';

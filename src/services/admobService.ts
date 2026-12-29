@@ -2,10 +2,26 @@ import { Platform } from 'react-native';
 import mobileAds, {
   AdEventType,
   InterstitialAd,
+  MaxAdContentRating,
   RewardedAd,
   RewardedAdEventType,
   TestIds,
+  type RequestOptions,
 } from 'react-native-google-mobile-ads';
+
+export const CLEAN_AD_REQUEST_OPTIONS: RequestOptions = {
+  requestNonPersonalizedAdsOnly: false,
+  keywords: [
+    'education',
+    'study',
+    'productivity',
+    'books',
+    'puzzle games',
+    'strategy games',
+    'brain games',
+    'university',
+  ],
+};
 
 export const ADMOB_BANNER_UNIT_ID = __DEV__
   ? TestIds.ADAPTIVE_BANNER
@@ -30,6 +46,11 @@ const INTERSTITIAL_COOLDOWN_MS = 90 * 60 * 1000; // Max 1 interstitial per 90 mi
 export async function initializeAdMob(): Promise<void> {
   if (initialized || Platform.OS === 'web') return;
   try {
+    // Enforce clean, family-safe ad filtering (blocks adult/sexual/gambling/mature ads
+    // while allowing respectable casual/puzzle games and educational apps)
+    await mobileAds().setRequestConfiguration({
+      maxAdContentRating: MaxAdContentRating.PG,
+    });
     await mobileAds().initialize();
     initialized = true;
   } catch {
@@ -48,9 +69,10 @@ export function showRewardedAd(): Promise<boolean> {
 
   return new Promise((resolve) => {
     try {
-      const rewarded = RewardedAd.createForAdRequest(ADMOB_REWARDED_UNIT_ID, {
-        requestNonPersonalizedAdsOnly: false,
-      });
+      const rewarded = RewardedAd.createForAdRequest(
+        ADMOB_REWARDED_UNIT_ID,
+        CLEAN_AD_REQUEST_OPTIONS
+      );
 
       let earned = false;
       let settled = false;
@@ -116,7 +138,7 @@ export function showSmartPostFlightInterstitial(): Promise<boolean> {
     try {
       const interstitial = InterstitialAd.createForAdRequest(
         ADMOB_INTERSTITIAL_UNIT_ID,
-        { requestNonPersonalizedAdsOnly: false }
+        CLEAN_AD_REQUEST_OPTIONS
       );
 
       let settled = false;

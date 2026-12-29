@@ -18,7 +18,7 @@ import {
   useNativeAd,
 } from 'react-native-google-mobile-ads';
 import { COLORS, FONTS, TEXT_ALIGN_START } from '../theme/theme';
-import { ADMOB_NATIVE_UNIT_ID } from '../services/admobService';
+import { ADMOB_NATIVE_UNIT_ID, CLEAN_AD_REQUEST_OPTIONS } from '../services/admobService';
 import {
   fetchActiveSponsoredAds,
   trackSponsoredAdClick,
@@ -43,6 +43,7 @@ export const NativeAdModalCard: React.FC = () => {
 
   const { nativeAd, status, retry } = useNativeAd({
     adUnitId: Platform.OS === 'web' ? null : ADMOB_NATIVE_UNIT_ID,
+    requestOptions: CLEAN_AD_REQUEST_OPTIONS,
     autoLoad: Platform.OS !== 'web',
   });
 
