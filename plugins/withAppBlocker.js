@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   withAndroidManifest,
+  withAppBuildGradle,
   withGradleProperties,
   withMainApplication,
   withDangerousMod,
@@ -180,6 +181,32 @@ function withAppBlocker(config) {
         value: 'true',
       });
     }
+    return modConfig;
+  });
+
+  // Step 5: Configure optional Release Upload Keystore signing via gradle.properties / env
+  config = withAppBuildGradle(config, (modConfig) => {
+    let contents = modConfig.modResults.contents;
+    if (!contents.includes('SKYDESK_UPLOAD_STORE_FILE')) {
+      const releaseBlock = `
+        release {
+            if (project.hasProperty('SKYDESK_UPLOAD_STORE_FILE')) {
+                storeFile file(SKYDESK_UPLOAD_STORE_FILE)
+                storePassword SKYDESK_UPLOAD_STORE_PASSWORD
+                keyAlias SKYDESK_UPLOAD_KEY_ALIAS
+                keyPassword SKYDESK_UPLOAD_KEY_PASSWORD
+            }
+        }`;
+      contents = contents.replace(
+        /signingConfigs\s*\{\s*debug\s*\{[\s\S]*?\}\s*\}/,
+        (match) => match.slice(0, -1) + releaseBlock + '\n    }'
+      );
+      contents = contents.replace(
+        /(release\s*\{[\s\S]*?)signingConfig signingConfigs\.debug/,
+        '$1signingConfig (project.hasProperty(\'SKYDESK_UPLOAD_STORE_FILE\') ? signingConfigs.release : signingConfigs.debug)'
+      );
+    }
+    modConfig.modResults.contents = contents;
     return modConfig;
   });
 

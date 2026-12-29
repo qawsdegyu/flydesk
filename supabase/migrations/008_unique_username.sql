@@ -291,7 +291,9 @@ GRANT EXECUTE ON FUNCTION public.check_username_available(TEXT, TEXT) TO anon, a
 GRANT EXECUTE ON FUNCTION public.claim_username(TEXT, TEXT, TEXT) TO anon, authenticated;
 
 -- 6. Expose username in Leaderboard & Public Study Rooms / Aircraft Manifests
-CREATE OR REPLACE VIEW public.leaderboard_profiles AS
+DROP VIEW IF EXISTS public.leaderboard_profiles;
+CREATE VIEW public.leaderboard_profiles
+  WITH (security_invoker = true) AS
 SELECT
   id,
   username,
@@ -312,7 +314,11 @@ SELECT
   current_streak
 FROM public.profiles;
 
-CREATE OR REPLACE FUNCTION public.get_leaderboard(
+GRANT SELECT ON public.leaderboard_profiles TO authenticated;
+
+DROP FUNCTION IF EXISTS public.get_leaderboard(TEXT, INTEGER);
+
+CREATE FUNCTION public.get_leaderboard(
   p_period TEXT DEFAULT 'daily',
   p_limit INTEGER DEFAULT 50
 )
@@ -519,3 +525,7 @@ BEGIN
   );
 END;
 $$;
+
+GRANT EXECUTE ON FUNCTION public.get_leaderboard(TEXT, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_public_study_rooms(INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_aircraft_manifest(TEXT) TO anon, authenticated;
