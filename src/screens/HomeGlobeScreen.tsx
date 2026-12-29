@@ -54,8 +54,6 @@ import { COUNTRIES, findCountryByCode } from '../data/countries';
 import { AvatarBadge } from '../data/avatars';
 import { Globe3D } from '../components/Globe3D';
 import { GlassCard } from '../components/GlassCard';
-import { AdBanner } from '../components/AdBanner';
-import { SponsoredAdSlot } from '../components/SponsoredAdSlot';
 import {
   AircraftSeatMap,
   getSeatMetadata,
@@ -78,6 +76,7 @@ import {
 } from '../utils/flightMath';
 import { useAppStore } from '../store/useAppStore';
 import { detectCurrentHomeLocation } from '../services/locationService';
+import { showCalmTicketTransitionAd } from '../services/admobService';
 import {
   createCoPilotRoom,
   createFlightSessionOnServer,
@@ -564,6 +563,11 @@ export const HomeGlobeScreen: React.FC = () => {
         upsertTransitFlight(transitRecord);
       }
 
+      // Calm ticket transition ad: max 1 per 90 min / 3 per day, runs BEFORE study clock starts
+      if (!profile.is_pro) {
+        await showCalmTicketTransitionAd();
+      }
+
       const segments = buildFlightSegments(params.currentLegMinutes, breakPreset);
       const totalSeconds = getTotalSegmentsDurationSeconds(segments);
       const startedAt = Date.now();
@@ -802,9 +806,6 @@ export const HomeGlobeScreen: React.FC = () => {
                   </Text>
                 )}
               </View>
-
-              {/* Optional Admin Top Ad Slot from Supabase */}
-              <SponsoredAdSlot placement="home_top" />
 
               {/* Ongoing Transit Banner */}
               {transitFlights.length > 0 && (
@@ -1331,9 +1332,6 @@ export const HomeGlobeScreen: React.FC = () => {
                       />
                     </GlassCard>
                   )}
-
-                  {/* Custom Admin Sponsored Ad Slot (Supabase) */}
-                  <SponsoredAdSlot placement="home_banner" />
                 </View>
               )}
 
@@ -1692,13 +1690,8 @@ export const HomeGlobeScreen: React.FC = () => {
                       <ChevronLeft color={COLORS.textMuted} size={16} />
                     </TouchableOpacity>
                   </GlassCard>
-
-                  <SponsoredAdSlot placement="home_banner" />
                 </View>
               )}
-
-              {/* Google AdMob Bottom Banner */}
-              <AdBanner />
             </View>
           </ScrollView>
         </ResponsiveContainer>

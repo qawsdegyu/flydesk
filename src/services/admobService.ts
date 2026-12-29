@@ -8,6 +8,7 @@ import mobileAds, {
   TestIds,
   type RequestOptions,
 } from 'react-native-google-mobile-ads';
+import { LocalStorage } from '../storage/mmkv';
 
 export const CLEAN_AD_REQUEST_OPTIONS: RequestOptions = {
   requestNonPersonalizedAdsOnly: false,
@@ -44,8 +45,41 @@ export const ADMOB_INTERSTITIAL_UNIT_ID = __DEV__
     'ca-app-pub-2992795359261431/9654326132';
 
 let initialized = false;
-let lastInterstitialShownAt = 0;
-const INTERSTITIAL_COOLDOWN_MS = 90 * 60 * 1000; // Max 1 interstitial per 90 minutes (user-friendly!)
+const MILESTONE_AD_COOLDOWN_MS = 45 * 60 * 1000; // Minimum 45 min between natural milestone ads
+const INTERSTITIAL_COOLDOWN_MS = 90 * 60 * 1000; // Max 1 full-screen interstitial per 90 min
+const MAX_DAILY_MILESTONE_ADS = 3; // Strict daily cap so ads stay quiet and non-intrusive
+
+function getTodayKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Checks whether enough cooldown time has elapsed and daily ad cap has not been exceeded.
+ * Ensures students never get spammed with frequent popups.
+ */
+export function canShowCalmMilestoneAd(): boolean {
+  const cadence = LocalStorage.getAdCadence();
+  const today = getTodayKey();
+  const countToday = cadence.dailyDate === today ? cadence.dailyCount : 0;
+  if (countToday >= MAX_DAILY_MILESTONE_ADS) return false;
+  if (Date.now() - cadence.lastMilestoneAdAt < MILESTONE_AD_COOLDOWN_MS) {
+    return false;
+  }
+  return true;
+}
+
+export function markCalmMilestoneAdShown(isInterstitial = false): void {
+  const now = Date.now();
+  const today = getTodayKey();
+  const prev = LocalStorage.getAdCadence();
+  const countToday = prev.dailyDate === today ? prev.dailyCount : 0;
+  LocalStorage.saveAdCadence({
+    lastMilestoneAdAt: now,
+    lastInterstitialAt: isInterstitial ? now : prev.lastInterstitialAt,
+    dailyDate: today,
+    dailyCount: countToday + 1,
+  });
+}
 
 export async function initializeAdMob(): Promise<void> {
   if (initialized || Platform.OS === 'web') return;
@@ -125,16 +159,19 @@ export function showRewardedAd(): Promise<boolean> {
 }
 
 /**
- * Displays a policy-compliant, frequency-capped Interstitial Ad ONLY at natural
- * transitions (e.g., exiting Landing screen back to Home). Automatically skipped for Pro users.
+ * Displays a calm, strictly rate-limited transition ad ONLY after issuing a boarding ticket
+ * or on post-flight transition (never mid-study, max 1 every 90 min, max 3 ads/day total).
  */
-export function showSmartPostFlightInterstitial(): Promise<boolean> {
+export function showCalmTicketTransitionAd(): Promise<boolean> {
   if (Platform.OS === 'web') {
     return Promise.resolve(false);
   }
 
-  const now = Date.now();
-  if (now - lastInterstitialShownAt < INTERSTITIAL_COOLDOWN_MS) {
+  const cadence = LocalStorage.getAdCadence();
+  if (
+    !canShowCalmMilestoneAd() ||
+    Date.now() - cadence.lastInterstitialAt < INTERSTITIAL_COOLDOWN_MS
+  ) {
     return Promise.resolve(false);
   }
 
@@ -158,7 +195,7 @@ export function showSmartPostFlightInterstitial(): Promise<boolean> {
       const unsubLoaded = interstitial.addAdEventListener(
         AdEventType.LOADED,
         () => {
-          lastInterstitialShownAt = Date.now();
+          markCalmMilestoneAdShown(true);
           interstitial.show().catch(() => finish(false));
         }
       );
@@ -175,11 +212,14 @@ export function showSmartPostFlightInterstitial(): Promise<boolean> {
 
       interstitial.load();
 
+      // Never delay takeoff for slow networks
       setTimeout(() => {
         if (!settled) finish(false);
-      }, 6_000);
+      }, 3_500);
     } catch {
       resolve(false);
     }
   });
 }
+
+export const showSmartPostFlightInterstitial = showCalmTicketTransitionAd;

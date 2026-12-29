@@ -29,6 +29,7 @@ import {
 } from '../theme/theme';
 import { findNearestCountry } from '../data/countries';
 import { GlassCard } from '../components/GlassCard';
+import { AdBanner } from '../components/AdBanner';
 import { BoardingPassCard } from '../components/BoardingPassCard';
 import { InviteAppButton } from '../components/InviteAppButton';
 import { SponsoredAdSlot } from '../components/SponsoredAdSlot';
@@ -39,7 +40,11 @@ import {
   type TicketCaptureHandle,
 } from '../components/TicketCapture';
 import { useAppStore } from '../store/useAppStore';
-import { showRewardedAd } from '../services/admobService';
+import {
+  canShowCalmMilestoneAd,
+  markCalmMilestoneAdShown,
+  showRewardedAd,
+} from '../services/admobService';
 import { claimRewardedAdBonusRPC } from '../services/flightService';
 import type { RootStackParamList } from '../navigation/AppNavigator';
 
@@ -298,8 +303,9 @@ export const LandingScreen: React.FC = () => {
               </GlassCard>
             )}
 
-            {/* Custom Admin Sponsored Ad */}
+            {/* Post-Flight Quiet Ads (Only shown after completing a flight) */}
             <SponsoredAdSlot placement="landing_card" />
+            <AdBanner />
 
             {/* Invite Friend */}
             <InviteAppButton variant="card" />
@@ -324,7 +330,10 @@ export const LandingScreen: React.FC = () => {
                 activeOpacity={0.85}
                 onPress={() => {
                   navigation.reset({ index: 0, routes: [{ name: 'MainTabs' }] });
-                  setTimeout(() => setNativeAdModalVisible(true), 220);
+                  if (!profile?.is_pro && canShowCalmMilestoneAd()) {
+                    markCalmMilestoneAdShown(false);
+                    setTimeout(() => setNativeAdModalVisible(true), 220);
+                  }
                 }}
                 style={styles.secondaryAction}
               >

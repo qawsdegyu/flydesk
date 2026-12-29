@@ -89,6 +89,10 @@ import {
   updateBrowserTabFlightTitle,
 } from '../utils/webFocusShield';
 import { openRouteInGoogleMaps } from '../services/mapsService';
+import {
+  canShowCalmMilestoneAd,
+  markCalmMilestoneAdShown,
+} from '../services/admobService';
 import { formatTimerHMS, resolveActiveSegment } from '../utils/flightMath';
 import type {
   AircraftPassenger,
@@ -172,6 +176,7 @@ export const InFlightScreen: React.FC = () => {
   const switchActiveFlightSubject = useAppStore((s) => s.switchActiveFlightSubject);
   const addSubjectToActiveFlight = useAppStore((s) => s.addSubjectToActiveFlight);
   const recordActiveSubjectElapsed = useAppStore((s) => s.recordActiveSubjectElapsed);
+  const setNativeAdModalVisible = useAppStore((s) => s.setNativeAdModalVisible);
 
   const [nowMs, setNowMs] = useState(Date.now());
   const [selectedSound, setSelectedSound] = useState<AmbientSoundId>('cabin');
@@ -722,8 +727,16 @@ export const InFlightScreen: React.FC = () => {
       );
       if (isBreakActive) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      } else if (elapsedSeconds > 5) {
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        // Only show a calm break-time ad if cooldown (>= 45 min) & daily cap (<= 3/day) allow
+        if (!profile?.is_pro && canShowCalmMilestoneAd()) {
+          markCalmMilestoneAdShown(false);
+          setTimeout(() => setNativeAdModalVisible(true), 350);
+        }
+      } else {
+        setNativeAdModalVisible(false);
+        if (elapsedSeconds > 5) {
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        }
       }
     }
   }, [
@@ -731,8 +744,10 @@ export const InFlightScreen: React.FC = () => {
     activeSubjectLabel,
     elapsedSeconds,
     isBreakActive,
+    profile?.is_pro,
     progressState,
     recordActiveSubjectElapsed,
+    setNativeAdModalVisible,
   ]);
 
   // Flush elapsed study seconds into the current subject every 15s

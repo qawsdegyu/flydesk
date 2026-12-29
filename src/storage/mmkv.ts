@@ -62,8 +62,16 @@ const KEYS = {
   ADMIN_DOWNLOAD_LINKS: 'skydesk.admin.download_links',
   CLIENT_DEVICE_ID: 'skydesk.client.device_id',
   RESERVED_USERNAMES: 'skydesk.reserved_usernames',
+  AD_CADENCE: 'skydesk.ads.cadence',
   SUPABASE_PREFIX: 'skydesk.supabase.auth.',
 } as const;
+
+export interface AdCadenceState {
+  lastMilestoneAdAt: number;
+  lastInterstitialAt: number;
+  dailyDate: string;
+  dailyCount: number;
+}
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -230,5 +238,17 @@ export const LocalStorage = {
   },
   saveReservedUsernames(map: Record<string, string>): void {
     writeJson(KEYS.RESERVED_USERNAMES, map);
+  },
+
+  getAdCadence(): AdCadenceState {
+    return readJson<AdCadenceState>(KEYS.AD_CADENCE, {
+      lastMilestoneAdAt: 0,
+      lastInterstitialAt: 0,
+      dailyDate: '',
+      dailyCount: 0,
+    });
+  },
+  saveAdCadence(state: AdCadenceState): void {
+    writeJson(KEYS.AD_CADENCE, state);
   },
 };

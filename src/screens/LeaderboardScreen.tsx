@@ -19,7 +19,6 @@ import {
 } from '../theme/theme';
 import { isSupabaseConfigured } from '../services/supabase';
 import { GlassCard } from '../components/GlassCard';
-import { AdBanner } from '../components/AdBanner';
 import { InviteAppButton } from '../components/InviteAppButton';
 import { ResponsiveContainer } from '../components/ResponsiveContainer';
 import { AvatarBadge } from '../data/avatars';
@@ -291,8 +290,6 @@ export const LeaderboardScreen: React.FC = () => {
             }
           />
         )}
-
-        <AdBanner />
         </ResponsiveContainer>
       </SafeAreaView>
     </View>
