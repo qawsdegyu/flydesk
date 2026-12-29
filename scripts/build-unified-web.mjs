@@ -42,6 +42,24 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 copyRecursive(websiteDir, outDir);
 
+const rawEnvOrigin = (process.env.EXPO_PUBLIC_APP_WEB_URL || '').trim();
+const vercelProdUrl = (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').trim();
+const siteOrigin = (
+  rawEnvOrigin && rawEnvOrigin !== 'https://skydesk.app'
+    ? rawEnvOrigin
+    : vercelProdUrl
+      ? `https://${vercelProdUrl.replace(/^https?:\/\//, '')}`
+      : 'https://skydesk.app'
+).replace(/\/+$/, '');
+
+for (const seoFile of ['index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
+  const targetPath = path.join(outDir, seoFile);
+  if (fs.existsSync(targetPath)) {
+    const updated = fs.readFileSync(targetPath, 'utf8').replaceAll('https://skydesk.app', siteOrigin);
+    fs.writeFileSync(targetPath, updated, 'utf8');
+  }
+}
+
 for (const entry of fs.readdirSync(distDir)) {
   if (entry === 'index.html' || entry === 'metadata.json') continue;
   copyRecursive(path.join(distDir, entry), path.join(outDir, entry));

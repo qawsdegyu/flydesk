@@ -1,0 +1,24 @@
+# SkyDesk (سكاي ديسك / FlyDesk) — Gamified Study Flight & App Blocker
+
+> SkyDesk is an Arabic-first & cross-platform gamified focus timer, 3D Earth study flight simulator, and strict Android distracting-app blocker built for university and high-school students.
+
+- Official Website: https://skydesk.app/
+- Desktop & Web App (Windows / MacBook PWA): https://skydesk.app/app/
+- Android Package ID: `com.skydesk.app`
+- Languages: Arabic (Primary RTL), English aviation/study terminology
+
+## Core Features
+- **Touch-to-Fly 3D Earth Globe:** Real-resolution 3D Earth globe (`three.js` + `expo-gl`) where students spin, zoom, tap any country, and automatically calculate travel study duration via the Haversine distance formula (`distance / 800 km/h + 20 min`).
+- **Dual-Mode Native Android App Blocker:** Built natively in Kotlin (`UsageStatsManager` + `SYSTEM_ALERT_WINDOW` Foreground Service) supporting strict Whitelist (Allow-Only study tools), Blacklist (Block social media & games), and automatic category grouping with in-flight toggle support.
+- **Multi-Subject Study Sessions & Live Co-Pilot Cabins:** Split flights into multiple study subjects with flexible Pomodoro/50-10 intervals, create shareable flight codes and cabin seat reservations, and study together live with friends.
+- **Digital Study Passport (24 Stamps):** Collect country stamps across Classic Blue, Silver, Gold, and Diplomatic Black passport editions with XP points, daily focus streaks, and daily resetting leaderboards.
+- **Offline Ambient Cabin Audio:** Studio-processed offline soundscapes including Airplane Cabin, Light Rain, Library, Study Cafe, and White Noise.
+
+## Platforms & Availability
+- **Android:** Full native APK & Google Play build with real-time system overlay app blocking.
+- **Windows & macOS Desktop:** Standalone installable PWA (`/app/`) with offline Service Worker caching.
+- **Web Browser:** Instant launch with zero signup barrier — optional Google OAuth sync to save streaks, passport stamps, and global leaderboard rank.
+
+## Permissions & Privacy
+- **Location (GPS):** Used strictly to compute flight origin city and Haversine study duration.
+- **Usage Access & Display Over Other Apps (Android):** Used exclusively during active study flights when the student enables app blocking; no browsing history or private messages are collected or sold.

@@ -1,0 +1,35 @@
+# SkyDesk / FlyDesk — Search Engine & AI Crawler (GEO) Policy
+User-agent: *
+Allow: /
+Allow: /app/
+Allow: /llms.txt
+Disallow: /admin
+Disallow: /admin/
+
+# Explicit welcome for Generative Search & Answer Engines (GEO)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://skydesk.app/sitemap.xml
