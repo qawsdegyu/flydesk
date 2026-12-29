@@ -44,12 +44,13 @@ copyRecursive(websiteDir, outDir);
 
 const rawEnvOrigin = (process.env.EXPO_PUBLIC_APP_WEB_URL || '').trim();
 const vercelProdUrl = (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').trim();
+const isSingleValidHttpsUrl = /^https:\/\/[a-z0-9.-]+\/?$/i.test(rawEnvOrigin) && !rawEnvOrigin.includes('skydesk.app');
 const siteOrigin = (
-  rawEnvOrigin && rawEnvOrigin !== 'https://skydesk.app'
+  isSingleValidHttpsUrl
     ? rawEnvOrigin
     : vercelProdUrl
       ? `https://${vercelProdUrl.replace(/^https?:\/\//, '')}`
-      : 'https://flydesk.site'
+      : 'https://www.flydesk.site'
 ).replace(/\/+$/, '');
 
 for (const seoFile of ['index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
