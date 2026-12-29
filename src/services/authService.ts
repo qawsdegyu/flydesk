@@ -4,7 +4,8 @@ import { supabase } from './supabase';
 import type { HomeLocation, Profile } from '../types';
 
 const GOOGLE_WEB_CLIENT_ID =
-  process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '';
+  process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() ||
+  '468306056553-i0rd5athgbmmohagkeg5gbtoo3eqlifb.apps.googleusercontent.com';
 
 let isConfigured = false;
 

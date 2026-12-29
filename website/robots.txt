@@ -3,7 +3,6 @@ User-agent: *
 Allow: /
 Allow: /app/
 Allow: /llms.txt
-Disallow: /admin
 Disallow: /admin/
 
 # Explicit welcome for Generative Search & Answer Engines (GEO)

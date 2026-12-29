@@ -87,6 +87,11 @@ appHtml = appHtml
   );
 fs.writeFileSync(path.join(appOutDir, 'index.html'), appHtml, 'utf8');
 
+// Also emit static /admin/index.html so direct Chrome Admin routing works cleanly on every host
+const adminOutDir = path.join(outDir, 'admin');
+fs.mkdirSync(adminOutDir, { recursive: true });
+fs.writeFileSync(path.join(adminOutDir, 'index.html'), appHtml, 'utf8');
+
 console.log('[SkyDesk Build] 3/4 Generating Desktop Manifest & Full-Offline Service Worker...');
 const manifest = {
   id: '/app/',
@@ -204,13 +209,13 @@ const vercelConfig = {
     { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
   ],
   rewrites: [
-    { source: '/app', destination: '/app/index.html' },
-    { source: '/app/(.*)', destination: '/app/index.html' },
-    { source: '/admin', destination: '/app/index.html' },
-    { source: '/admin/(.*)', destination: '/app/index.html' },
-    { source: '/flight/(.*)', destination: '/index.html' },
-    { source: '/room/(.*)', destination: '/index.html' },
-    { source: '/invite', destination: '/index.html' },
+    { source: '/app', destination: '/app/' },
+    { source: '/app/(.*)', destination: '/app/' },
+    { source: '/admin', destination: '/admin/' },
+    { source: '/admin/(.*)', destination: '/admin/' },
+    { source: '/flight/(.*)', destination: '/' },
+    { source: '/room/(.*)', destination: '/' },
+    { source: '/invite', destination: '/' },
   ],
 };
 fs.writeFileSync(path.join(outDir, 'vercel.json'), JSON.stringify(vercelConfig, null, 2), 'utf8');
