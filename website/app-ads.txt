@@ -1,3 +1,2 @@
-# ضع معرّف الناشر الحقيقي الخاص بك من Google AdMob في السطر بالأسفل (https://www.flydesk.site/app-ads.txt)
-# واستبدل pub-0000000000000000 بمعرف الناشر الخاص بك بعد تفعيل حساب AdMob
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Official Google AdMob app-ads.txt for SkyDesk (https://www.flydesk.site/app-ads.txt)
+google.com, pub-2992795359261431, DIRECT, f08c47fec0942fa0

@@ -25,19 +25,23 @@ export const CLEAN_AD_REQUEST_OPTIONS: RequestOptions = {
 
 export const ADMOB_BANNER_UNIT_ID = __DEV__
   ? TestIds.ADAPTIVE_BANNER
-  : process.env.EXPO_PUBLIC_ADMOB_BANNER_UNIT_ID ?? TestIds.ADAPTIVE_BANNER;
+  : process.env.EXPO_PUBLIC_ADMOB_BANNER_UNIT_ID?.trim() ||
+    'ca-app-pub-2992795359261431/1692075632';
 
 export const ADMOB_NATIVE_UNIT_ID = __DEV__
   ? TestIds.NATIVE
-  : process.env.EXPO_PUBLIC_ADMOB_NATIVE_UNIT_ID ?? TestIds.NATIVE;
+  : process.env.EXPO_PUBLIC_ADMOB_NATIVE_UNIT_ID?.trim() ||
+    'ca-app-pub-2992795359261431/8532816151';
 
 export const ADMOB_REWARDED_UNIT_ID = __DEV__
   ? TestIds.REWARDED
-  : process.env.EXPO_PUBLIC_ADMOB_REWARDED_UNIT_ID ?? TestIds.REWARDED;
+  : process.env.EXPO_PUBLIC_ADMOB_REWARDED_UNIT_ID?.trim() ||
+    'ca-app-pub-2992795359261431/2797631562';
 
 export const ADMOB_INTERSTITIAL_UNIT_ID = __DEV__
   ? TestIds.INTERSTITIAL
-  : process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_UNIT_ID ?? TestIds.INTERSTITIAL;
+  : process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_UNIT_ID?.trim() ||
+    'ca-app-pub-2992795359261431/9654326132';
 
 let initialized = false;
 let lastInterstitialShownAt = 0;
