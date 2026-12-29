@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.skydesk.app",
+      "sha256_cert_fingerprints": [
+        "DF:9A:F3:58:0D:F1:AA:5D:20:95:A9:58:E0:08:E0:8C:F1:CD:C2:B5:F8:CE:EC:3D:75:04:85:EA:DC:DE:BF:7F"
+      ]
+    }
+  }
+]
