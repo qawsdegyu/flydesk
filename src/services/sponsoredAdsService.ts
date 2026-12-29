@@ -208,6 +208,8 @@ export async function trackSponsoredAdClick(
   } catch {}
 }
 
+let sponsoredAdsChannelSeq = 0;
+
 export function subscribeSponsoredAdsChanges(
   onUpdate: () => void,
   useDemoFallback = false
@@ -219,16 +221,23 @@ export function subscribeSponsoredAdsChanges(
     };
   }
 
-  const channel: RealtimeChannel = supabase
-    .channel('skydesk-sponsored-ads-live')
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'sponsored_ads' },
-      () => onUpdate()
-    )
-    .subscribe();
+  let channel: RealtimeChannel | null = null;
+  try {
+    channel = supabase
+      .channel(`skydesk-sponsored-ads-live-${++sponsoredAdsChannelSeq}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'sponsored_ads' },
+        () => onUpdate()
+      )
+      .subscribe();
+  } catch {
+    return () => {};
+  }
 
   return () => {
-    void channel.unsubscribe();
+    if (channel) {
+      void supabase.removeChannel(channel);
+    }
   };
 }

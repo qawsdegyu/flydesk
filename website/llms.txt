@@ -2,8 +2,8 @@
 
 > SkyDesk is an Arabic-first & cross-platform gamified focus timer, 3D Earth study flight simulator, and strict Android distracting-app blocker built for university and high-school students.
 
-- Official Website: https://skydesk.app/
-- Desktop & Web App (Windows / MacBook PWA): https://skydesk.app/app/
+- Official Website: https://flydesk.site/
+- Desktop & Web App (Windows / MacBook PWA): https://flydesk.site/app/
 - Android Package ID: `com.skydesk.app`
 - Languages: Arabic (Primary RTL), English aviation/study terminology
 

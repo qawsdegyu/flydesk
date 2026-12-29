@@ -42,12 +42,37 @@
           "data": [
             {
               "scheme": "https",
-              "host": "skydesk.app",
+              "host": "flydesk.site",
               "pathPrefix": "/flight"
             },
             {
               "scheme": "https",
-              "host": "skydesk.app",
+              "host": "flydesk.site",
+              "pathPrefix": "/room"
+            },
+            {
+              "scheme": "https",
+              "host": "flydesk.site",
+              "pathPrefix": "/invite"
+            },
+            {
+              "scheme": "https",
+              "host": "www.flydesk.site",
+              "pathPrefix": "/flight"
+            },
+            {
+              "scheme": "https",
+              "host": "www.flydesk.site",
+              "pathPrefix": "/invite"
+            },
+            {
+              "scheme": "https",
+              "host": "flydesk-six.vercel.app",
+              "pathPrefix": "/flight"
+            },
+            {
+              "scheme": "https",
+              "host": "flydesk-six.vercel.app",
               "pathPrefix": "/invite"
             }
           ],
@@ -76,7 +101,7 @@
         {
           "android": {
             "minSdkVersion": 26,
-            "compileSdkVersion": 35,
+            "compileSdkVersion": 36,
             "targetSdkVersion": 35
           }
         }

@@ -4,7 +4,7 @@ import * as Linking from 'expo-linking';
 import { formatMinutesArabic } from '../utils/flightMath';
 
 export const APP_WEB_BASE_URL =
-  process.env.EXPO_PUBLIC_APP_WEB_URL?.trim() || 'https://flydesk-six.vercel.app';
+  process.env.EXPO_PUBLIC_APP_WEB_URL?.trim() || 'https://flydesk.site';
 
 export const APP_DOWNLOAD_URL =
   process.env.EXPO_PUBLIC_APP_DOWNLOAD_URL ??

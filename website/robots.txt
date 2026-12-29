@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://skydesk.app/sitemap.xml
+Sitemap: https://flydesk.site/sitemap.xml

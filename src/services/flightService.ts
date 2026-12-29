@@ -655,22 +655,28 @@ export async function fetchCoPilotParticipants(
   });
 }
 
+let copilotChannelSeq = 0;
+
 export function subscribeCoPilotRoom(
   roomCode: string,
   onUpdate: () => void
 ): RealtimeChannel | null {
   if (!isSupabaseConfigured) return null;
-  return supabase
-    .channel(`copilot-${roomCode}`)
-    .on(
-      'postgres_changes',
-      {
-        event: '*',
-        schema: 'public',
-        table: 'flight_sessions',
-        filter: `room_code=eq.${roomCode}`,
-      },
-      () => onUpdate()
-    )
-    .subscribe();
+  try {
+    return supabase
+      .channel(`copilot-${roomCode}-${++copilotChannelSeq}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'flight_sessions',
+          filter: `room_code=eq.${roomCode}`,
+        },
+        () => onUpdate()
+      )
+      .subscribe();
+  } catch {
+    return null;
+  }
 }

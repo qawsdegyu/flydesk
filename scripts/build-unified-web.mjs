@@ -49,13 +49,15 @@ const siteOrigin = (
     ? rawEnvOrigin
     : vercelProdUrl
       ? `https://${vercelProdUrl.replace(/^https?:\/\//, '')}`
-      : 'https://skydesk.app'
+      : 'https://flydesk.site'
 ).replace(/\/+$/, '');
 
 for (const seoFile of ['index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
   const targetPath = path.join(outDir, seoFile);
   if (fs.existsSync(targetPath)) {
-    const updated = fs.readFileSync(targetPath, 'utf8').replaceAll('https://skydesk.app', siteOrigin);
+    const updated = fs.readFileSync(targetPath, 'utf8')
+      .replaceAll('https://skydesk.app', siteOrigin)
+      .replaceAll('https://flydesk.site', siteOrigin);
     fs.writeFileSync(targetPath, updated, 'utf8');
   }
 }
