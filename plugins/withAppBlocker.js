@@ -202,7 +202,7 @@ function withAppBlocker(config) {
         (match) => match.slice(0, -1) + releaseBlock + '\n    }'
       );
       contents = contents.replace(
-        /(release\s*\{[\s\S]*?)signingConfig signingConfigs\.debug/,
+        /(buildTypes\s*\{[\s\S]*?\n\s*release\s*\{[\s\S]*?)signingConfig signingConfigs\.debug/,
         '$1signingConfig (project.hasProperty(\'SKYDESK_UPLOAD_STORE_FILE\') ? signingConfigs.release : signingConfigs.debug)'
       );
     }
