@@ -210,6 +210,42 @@ function withAppBlocker(config) {
     return modConfig;
   });
 
+  // Step 6: Preserve Room / WorkManager / AppBlocker / Nitro reflection classes under R8
+  config = withDangerousMod(config, [
+    'android',
+    async (modConfig) => {
+      const proguardPath = path.join(
+        modConfig.modRequest.platformProjectRoot,
+        'app',
+        'proguard-rules.pro'
+      );
+      if (fs.existsSync(proguardPath)) {
+        const current = fs.readFileSync(proguardPath, 'utf8');
+        if (!current.includes('SkyDesk R8 Keep Rules')) {
+          const rules = `
+# SkyDesk R8 Keep Rules
+-keep class com.skydesk.app.** { *; }
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class * extends androidx.room.RoomDatabase$Callback { *; }
+-keep class androidx.room.** { *; }
+-keep class androidx.sqlite.** { *; }
+-keep class androidx.work.** { *; }
+-keep class androidx.startup.** { *; }
+-keep class * extends androidx.work.ListenableWorker { public <init>(...); }
+-keep class com.margelo.nitro.** { *; }
+-keep class expo.modules.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.android.gms.auth.** { *; }
+-dontwarn androidx.work.**
+-dontwarn com.google.android.gms.**
+`;
+          fs.writeFileSync(proguardPath, current.trimEnd() + '\n' + rules, 'utf8');
+        }
+      }
+      return modConfig;
+    },
+  ]);
+
   return config;
 }
 

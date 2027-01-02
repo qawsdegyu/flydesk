@@ -224,6 +224,7 @@ const vercelConfig = {
     { source: '/admin', destination: '/admin/' },
     { source: '/admin/(.*)', destination: '/admin/' },
     { source: '/privacy', destination: '/privacy.html' },
+    { source: '/terms', destination: '/terms.html' },
     { source: '/flight/(.*)', destination: '/' },
     { source: '/room/(.*)', destination: '/' },
     { source: '/invite', destination: '/' },

@@ -3,7 +3,7 @@
     "name": "SkyDesk",
     "slug": "skydesk",
     "scheme": "skydesk",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -27,7 +27,7 @@
     },
     "android": {
       "package": "com.skydesk.app",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "backgroundColor": "#050A14",
         "foregroundImage": "./assets/android-icon-foreground.png",
