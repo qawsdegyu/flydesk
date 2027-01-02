@@ -95,9 +95,9 @@ export const AdminAdsScreen: React.FC = () => {
   const [copiedAdminUrl, setCopiedAdminUrl] = useState(false);
 
   const chromeAdminUrl =
-    Platform.OS === 'web' && typeof window !== 'undefined'
+    Platform.OS === 'web' && typeof window !== 'undefined' && window.location?.origin
       ? `${window.location.origin}/admin`
-      : 'https://skydesk.app/admin';
+      : 'https://www.flydesk.site/admin';
 
   const handleGoBackOrApp = () => {
     if (navigation.canGoBack()) {

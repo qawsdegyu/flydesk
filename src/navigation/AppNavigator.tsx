@@ -223,7 +223,9 @@ const MainTabs: React.FC = () => {
  * naturally after completing flight #1 or #2.
  */
 function isDirectAdminWebRoute(): boolean {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || !window.location) {
+    return false;
+  }
   const path = window.location.pathname || '';
   const params = new URLSearchParams(window.location.search || '');
   return (
@@ -235,7 +237,10 @@ function isDirectAdminWebRoute(): boolean {
 
 const WEB_LINKING = {
   prefixes: [
-    typeof window !== 'undefined' ? window.location.origin : 'https://skydesk.app',
+    Platform.OS === 'web' && typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://www.flydesk.site',
+    'https://flydesk.site',
     'skydesk://',
   ],
   config: {
