@@ -1,11 +1,16 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.skydesk.app",
       "sha256_cert_fingerprints": [
-        "DF:9A:F3:58:0D:F1:AA:5D:20:95:A9:58:E0:08:E0:8C:F1:CD:C2:B5:F8:CE:EC:3D:75:04:85:EA:DC:DE:BF:7F"
+        "DF:9A:F3:58:0D:F1:AA:5D:20:95:A9:58:E0:08:E0:8C:F1:CD:C2:B5:F8:CE:EC:3D:75:04:85:EA:DC:DE:BF:7F",
+        "9E:06:0D:F2:E3:6A:7A:9E:81:E3:2F:48:10:47:2C:76:4B:A7:89:D7:FD:F8:F7:11:D1:22:B1:FB:E5:04:AF:28",
+        "82:A0:B9:A0:14:2B:4A:65:2E:92:B1:DC:61:11:EC:86:52:E5:65:40:B7:26:00:BB:67:0D:93:24:99:84:AF:8D",
+        "59:71:F0:20:D6:08:4E:D9:18:3D:5E:70:42:AD:C5:E8:31:FC:E1:9F:53:25:9E:71:D6:B8:B7:44:22:B0:60:BF"
       ]
     }
   }
